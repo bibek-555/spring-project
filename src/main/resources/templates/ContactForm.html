@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www/thymelaef.org">
+<head>
+<meta charset="UTF-8">
+<title>Contact</title>
+</head>
+<body>
+	
+	<div th:replace="~{Header.html}"></div>
+
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header bg-primary text-center text-white">
+				<h1>Contact Form</h1>
+
+			</div>
+			<div class="card-body">
+				<form action="/contact" method="post">
+
+					<div class="row">
+						<div class="col-4">ToEmail</div>
+						<div class="col-6">
+							<input type="email" name="toEmail" class="form-control">
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Subject</div>
+						<div class="col-6">
+							<input type="text" name="subject" class="form-control">
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Message</div>
+						<div class="col-6">
+							<textarea rows="10" name="message" class="btn btn-sucess"></textarea>
+						</div>
+					</div>
+					<div class="row m-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit"  value="Send"
+								class="btn btn-success">
+						</div>
+					</div>
+
+				</form>
+				<p th:if="${message != null}" th:text="${message}"></p>
+
+			</div>
+			<div class="card-footer bg-warning text-center ">@cpoyright2026</div>
+		</div>
+
+	</div>
+
+
+</body>
+</html>

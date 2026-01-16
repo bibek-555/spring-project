@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Upload</title>
+</head>
+<body>
+
+<div th:replace="~{Header.html}"></div>
+
+
+<div class="container-fluid">
+	<div class="card">
+		<div class="card-header bg-primary text-center text-white">
+			<h1>Upload Form</h1>
+		</div>
+
+		<div class="card-body">
+			<form action="/upload" method="post" enctype="multipart/form-data">
+
+				<div class="row">
+					<div class="col-4">Select File :</div>
+					<div class="col-6">
+						<input type="file" name="image" class="form-control">
+					</div>
+				</div>
+
+				<div class="row m-2">
+					<div class="col-4"></div>
+					<div class="col-6">
+						<input type="submit" value="Upload"
+							class="btn btn-success">
+					</div>
+				</div>
+
+			</form>
+		</div>
+
+		<div class="card-footer bg-warning text-center">@copyright2026</div>
+	</div>
+</div>
+
+</body>
+</html>

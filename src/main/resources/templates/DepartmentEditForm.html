@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www/thymelaef.org">
+<head>
+<meta charset="UTF-8">
+<title>Department Edit</title>
+
+</head>
+<body>
+
+<div th:replace="~{Header.html}"></div>
+
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header bg-primary text-center text-white">
+				<h1>Department Edit Form</h1>
+
+			</div>
+			<div class="card-body">
+				<form action="/dept/update" method="post" th:object=${dModel}>
+
+					<div class="row">
+						<div class="col-4">Department Name</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptName}" class="form-control">
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Department Head(Hod)</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptHead}" class="form-control">
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Department Phone</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptPhone}" class="form-control">
+						</div>
+					</div>
+					<div class="row m-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit"  value="Update"
+								class="btn btn-success">
+						</div>
+					</div>
+					<input type="hidden" th:field="*{deptId}">
+
+				</form>
+			</div>
+			<div class="card-footer bg-warning text-center ">@cpoyright2026</div>
+		</div>
+
+	</div>
+
+
+
+</body>
+</html>

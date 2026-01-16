@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www/thymelaef.org">
+<head>
+<meta charset="UTF-8">
+<title>ProductGallery</title>
+</head>
+<body>
+
+<div th:replace="~{Header.html}"></div>
+
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header bg-primary text-center text-white">
+				<h1>Product Gallery</h1>
+
+			</div>
+			<div class="card-body">
+				
+				<span th:each="pd : ${prodList}">
+				<img class="m-4" th:src="@{'${pd.image}}" width="250px" height="250px">
+				
+				</span>
+				
+				
+			</div>
+			<div class="card-footer bg-warning text-center ">@cpoyright2026</div>
+		</div>
+
+	</div>
+
+</body>
+</html>

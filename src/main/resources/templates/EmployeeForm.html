@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www/thymelaef.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<div th:replace="~{Header.html}"></div>
+
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header bg-primary text-center text-white">
+				<h1>Employee Form</h1>
+
+			</div>
+			<div class="card-body">
+				<form action="/employee" method="post" th:object="${employee}">
+
+
+					<div class="row">
+						<div class="col-4">First Name</div>
+						<div class="col-6">
+							<input type="text" name="fname" class="form-control">
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-4">last Name</div>
+						<div class="col-6">
+							<input type="text" name="lname" class="form-control">
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Gender</div>
+						<div class="col-6 d-flex align-items-center">
+
+							<label class="me-3"> <input type="radio" name="gender"
+								value="Male" required> Male
+							</label> <label class="me-3"> <input type="radio" name="gender"
+								value="Female"> Female
+							</label> <label> <input type="radio" name="gender" value="Other">
+								Other
+							</label>
+
+						</div>
+					</div>
+
+
+					<div class="row m-2">
+						<div class="col-4">Phone</div>
+						<div class="col-6">
+							<input type="text" name="phone" class="form-control">
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Date of Birth</div>
+						<div class="col-6">
+							<input type="date" name="dob" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Email</div>
+						<div class="col-6">
+							<input type="email" name="email" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Company</div>
+						<div class="col-6">
+							<input type="text" name="company" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Post</div>
+						<div class="col-6">
+							<input type="text" name="post" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Join Date</div>
+						<div class="col-6">
+							<input type="date" name="joinDate" class="form-control" required>
+						</div>
+					</div>
+
+
+					<div class="row p-2">
+						<div class="col-4">Department</div>
+						<div class="col-6">
+							<select name="departments" multiple class="form-control">
+								<option th:each="d : ${dList}" th:value="${d.deptId}"
+									th:text="${d.deptName}"></option>
+							</select>
+						</div>
+					</div>
+
+
+
+					<div class="row m-2">
+						<div class="col-4">Salary</div>
+						<div class="col-6">
+							<input type="number" name="salary" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">Country</div>
+						<div class="col-6">
+							<input type="text" name="address.country" class="form-control"
+								required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">City</div>
+						<div class="col-6">
+							<input type="text" name="address.city" class="form-control"
+								required>
+						</div>
+					</div>
+
+					<div class="row m-2">
+						<div class="col-4">State</div>
+						<div class="col-6">
+							<select name="address.state" class="form-control" required>
+								<option value="">Select State</option>
+								<option value="state-1">State-1</option>
+								<option value=" state-2">State-2</option>
+								<option value=" state-3">State-3</option>
+								<option value=" state-4">State-4</option>
+								<option value=" state-5">State-5</option>
+								<option value=" state-6">State-6</option>
+								<option value=" state-7">State-7</option>
+							</select>
+						</div>
+					</div>
+
+
+					<div class="row m-2">
+						<div class="col-4">ZipPost</div>
+						<div class="col-6">
+							<input type="text" name="address.zipcode" class="form-control"
+								required>
+						</div>
+					</div>
+
+
+
+					<!-- Projects list -->
+					<div class="row m-2">
+						<div class="col-4">Projects</div>
+						<div class="col-6 d-flex flex-column">
+
+							<label> <input type="checkbox" name="projects"
+								value="Project-1"> Project-1
+							</label> <label> <input type="checkbox" name="projects"
+								value="Project-2"> Project-2
+							</label> <label> <input type="checkbox" name="projects"
+								value="Project-3"> Project-3
+							</label> <label> <input type="checkbox" name="projects"
+								value="Project-4"> Project-4
+							</label> <label> <input type="checkbox" name="projects"
+								value="Project-5"> Project-5
+							</label>
+
+						</div>
+					</div>
+
+
+					<div class="row m-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Add Employee" class="btn btn-success">
+						</div>
+					</div>
+
+				</form>
+			</div>
+			<div class="card-footer bg-warning text-center ">@cpoyright2026</div>
+		</div>
+
+	</div>
+
+</body>
+</html>
